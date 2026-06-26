@@ -1,0 +1,298 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:linear-gradient(135deg,#fff0f5,#ffe6ee);
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* -------------------- ЭКРАНЫ -------------------- */
+
+.screen{
+    min-height:100vh;
+    width:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:30px;
+    text-align:center;
+
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.5s ease;
+}
+
+.screen.active{
+    display:flex;
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* -------------------- ОБЩИЕ КАРТОЧКИ -------------------- */
+
+.card,
+.letter,
+.final-screen{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    max-width:850px;
+    width:100%;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    position:relative;
+}
+
+/* -------------------- СТАРТОВЫЙ ЭКРАН -------------------- */
+
+.hero{
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+    background-image:url("img/hero.jpg"); /* твоё фото */
+    background-size:cover;
+    background-position:center;
+    filter:brightness(0.7);
+}
+
+.overlay{
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    max-width:600px;
+}
+
+.overlay h1{
+    font-family:'Marck Script',cursive;
+    font-size:3rem;
+    color:#e85d8f;
+}
+
+.subtitle{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+/* -------------------- INPUT -------------------- */
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    margin-top:20px;
+    font-size:1rem;
+    outline:none;
+}
+
+/* -------------------- КНОПКИ -------------------- */
+
+button{
+    border:none;
+    padding:14px 28px;
+    border-radius:12px;
+    background:#e85d8f;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.3s ease;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    background:#ff5f9e;
+}
+
+/* кнопка назад */
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#ffffffcc;
+    color:#e85d8f;
+    border:1px solid #e85d8f;
+    padding:10px 15px;
+    border-radius:10px;
+    z-index:1000;
+}
+
+/* -------------------- ОШИБКА -------------------- */
+
+.error{
+    margin-top:15px;
+    color:#c0392b;
+    font-weight:600;
+}
+
+/* -------------------- ЗАГРУЗКА -------------------- */
+
+.progress{
+    width:100%;
+    height:18px;
+    background:#ffe0ea;
+    border-radius:30px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+#progressBar{
+    height:100%;
+    width:0%;
+    background:#e85d8f;
+    transition:0.3s;
+}
+
+#loadingText{
+    margin-top:20px;
+    font-size:1.1rem;
+    opacity:1;
+    transition:opacity 0.3s ease;
+}
+
+/* -------------------- ПИСЬМО -------------------- */
+
+.letter{
+    text-align:left;
+    line-height:1.7;
+    font-size:1.05rem;
+}
+
+/* курсор-эффект можно добавить позже */
+#typedLetter{
+    white-space:pre-line;
+}
+
+/* -------------------- ВИДЕО -------------------- */
+
+video{
+    width:100%;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+/* -------------------- ГАЛЕРЕЯ -------------------- */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    width:100%;
+    max-width:1100px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* -------------------- ФИНАЛ -------------------- */
+
+.final-screen{
+    text-align:center;
+}
+
+.final-screen h1{
+    color:#e85d8f;
+    font-size:2.2rem;
+}
+
+#relationshipCounter{
+    margin-top:20px;
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+/* -------------------- СЕРДЕЧКИ -------------------- */
+
+.floating-heart{
+    position:fixed;
+    top:-20px;
+    color:#ff4d6d;
+    animation:fall linear;
+    z-index:9999;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+/* -------------------- АНИМАЦИИ -------------------- */
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* -------------------- МОБИЛКА -------------------- */
+
+@media(max-width:768px){
+
+    .overlay{
+        padding:25px;
+    }
+
+    .overlay h1{
+        font-size:2.2rem;
+    }
+
+    .card,
+    .letter,
+    .final-screen{
+        padding:25px;
+    }
+
+    .gallery img{
+        height:180px;
+    }
+
+    .final-screen h1{
+        font-size:1.6rem;
+    }
+}
+.final-photo{
+    width:100%;
+    max-width:550px;
+
+    height:auto;
+
+    display:block;
+
+    margin:30px auto;
+
+    border-radius:20px;
+
+    object-fit:cover;
+
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
+
+    transition:0.4s ease;
+}
+
+.final-photo:hover{
+    transform:scale(1.02);
+}

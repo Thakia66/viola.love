@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для самой прекрасной девушки ❤️</title>
+	<!-- Музыка -->
+    <audio id="bgMusic" loop>
+        <source src="music/piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Музыка -->
+    <audio id="bgMusic" loop>
+        <source src="music/piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Экран 1 -->
+    <section id="screen1" class="screen active hero">
+
+        <!-- ВСТАВЬ ВАШЕ ГЛАВНОЕ СОВМЕСТНОЕ ФОТО -->
+        <div class="hero-bg"></div>
+
+        <div class="overlay">
+            <h1>Для самой прекрасной девушки ❤️</h1>
+
+            <p class="subtitle">
+                Дорогая Виолетта, сегодня твой день ❤️
+            </p>
+
+            <p>
+
+                Для доступа к подарку введи нашу с тобой особенную дату
+            </p>
+
+            <input
+                type="text"
+                id="dateInput"
+                placeholder="ДД.ММ.ГГГГ"
+            >
+
+            <button onclick="checkDate()">
+                Открыть подарок 🎁
+            </button>
+
+            <p id="errorMessage" class="error"></p>
+        </div>
+    </section>
+
+    <button onclick="goBack()" class="back-btn">← Назад</button>
+    <!-- Экран 2 -->
+    <section id="screen2" class="screen">
+
+        <div class="card">
+            <h2>Небольшая проверка личности 😌</h2>
+
+            <p>Кто сегодня самая красивая девушка?</p>
+
+            <div class="answers">
+                <button onclick="nextQuestion(1)">Я</button>
+                <button onclick="nextQuestion(1)">Виолетта</button>
+                <button onclick="nextQuestion(1)">Именинница</button>
+                <button onclick="nextQuestion(1)">Все варианты верны ❤️</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Экран 3 -->
+    <section id="screen3" class="screen">
+
+        <div class="card">
+            <h2>Что делает этот день особенным?</h2>
+
+            <div class="answers">
+                <button onclick="nextQuestion(2)">Торт 🎂</button>
+                <button onclick="nextQuestion(2)">Подарки 🎁</button>
+                <button onclick="nextQuestion(2)">Поздравления 💌</button>
+                <button onclick="nextQuestion(2)">
+                    Потому что сегодня день Виолетты ❤️
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Экран 4 -->
+    <section id="screen4" class="screen">
+
+        <div class="card">
+            <h2>Готова узнать, что я подготовил?</h2>
+
+            <button onclick="startLoading()">
+                Да ❤️
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Экран 5 -->
+    <section id="screen5" class="screen">
+
+        <div class="card">
+
+            <h2>Подготовка сюрприза...</h2>
+
+            <div id="loadingText">
+                Вспоминаю самые счастливые моменты...
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Экран 6 -->
+    <section id="screen6" class="screen">
+
+        <div class="letter">
+
+            <h2>💌</h2>
+
+            <div id="typedLetter"></div>
+
+            <button onclick="showVideo()">
+                Посмотреть сообщение 🎥
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Экран 7 -->
+    <section id="screen7" class="screen">
+
+        <div class="card">
+
+            <h2>Видео для тебя ❤️</h2>
+
+            <video controls class="video-player">
+
+                <!-- ВСТАВЬ СВОЁ ВИДЕО -->
+                <source src="video/movie.mp4" type="video/mp4">
+
+            </video>
+
+            <button onclick="showGallery()">
+                Посмотреть какая ты красивая 📸
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Экран 8 -->
+    <section id="screen8" class="screen">
+
+        <h2 class="gallery-title">
+            Немного тебя ❤️
+        </h2>
+
+        <div class="gallery">
+
+            <!-- ФОТО 1 -->
+            <img src="img/photo1.jpg" alt="photo1">
+
+            <!-- ФОТО 2 -->
+            <img src="img/photo2.jpg" alt="photo2">
+
+            <!-- ФОТО 3 -->
+            <img src="img/photo3.jpg" alt="photo3">
+
+            <!-- ФОТО 4 -->
+            <img src="img/photo4.jpg" alt="photo4">
+
+            <!-- ФОТО 5 -->
+            <img src="img/photo5.jpg" alt="photo5">
+
+            <!-- ФОТО 6 -->
+            <img src="img/photo6.jpg" alt="photo6">
+
+            <!-- ФОТО 7 -->
+            <img src="img/photo7.jpg" alt="photo7">
+
+            <!-- ФОТО 8 -->
+            <img src="img/photo8.jpg" alt="photo8">
+
+            <!-- ФОТО 9 -->
+            <img src="img/photo9.jpg" alt="photo9">
+
+            <!-- ФОТО 10 -->
+            <img src="img/photo10.jpg" alt="photo10">
+
+        </div>
+
+        <button onclick="showFinal()">
+            Последняя страничка ❤️
+        </button>
+
+    </section>
+
+    <!-- Экран 9 -->
+    <section id="screen9" class="screen">
+
+        <div class="final-screen">
+
+            <div class="heart">
+               
+            </div>
+
+            <h1>
+                Я люблю тебя ❤️
+            </h1>
+		<img
+			src="img/final.jpg"
+            		class="final-photo"
+       		>
+            <p>
+		Твой Егор
+            </p>
+
+         
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
